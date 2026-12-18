@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💙</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: linear-gradient(160deg, #0d1321 0%, #16223a 30%, #1d2d44 55%, #26405f 75%, #16223a 100%);
+    background-size: 300% 300%;
+    animation: respira 20s ease-in-out infinite;
+    color: #f0ebd8;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* El fondo respira: gradiente que se mueve despacio, sin líneas */
+  @keyframes respira {
+    0%   { background-position: 0% 20%; }
+    50%  { background-position: 100% 80%; }
+    100% { background-position: 0% 20%; }
+  }
+  /* Partículas de fondo */
+  #particles { position:fixed; inset:0; pointer-events:none; z-index:1; }
+  .part { position:absolute; border-radius:50%; background:rgba(240,235,216,.5); animation: floatUp linear infinite; }
+  @keyframes floatUp { from { transform:translateY(105vh); opacity:0; } 10%{opacity:.7;} 90%{opacity:.5;} to { transform:translateY(-8vh); opacity:0; } }
+
+  /* ---------- PANTALLA 1 ---------- */
+  #pantalla1 {
+    min-height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:24px; position:relative; z-index:2;
+  }
+  #pantalla1 .sello {
+    font-size:.85rem; letter-spacing:.35em; text-transform:uppercase; color:#e0c568;
+    margin-bottom:26px; opacity:0; animation:aparecer 1.6s ease .3s forwards;
+  }
+  #pantalla1 h1 {
+    font-weight:normal; font-size:clamp(1.7rem, 6.5vw, 2.6rem); line-height:1.35; max-width:26ch;
+    opacity:0; animation:aparecer 1.8s ease 1s forwards;
+  }
+  #pantalla1 h1 em { color:#e0c568; font-style:normal; }
+  #btnCarta, #btnFrases {
+    margin-top:44px; padding:16px 38px; font-family:inherit; font-size:1rem; letter-spacing:.12em;
+    background:transparent; color:#f0ebd8; border:1px solid rgba(240,235,216,.45); border-radius:50px;
+    cursor:pointer; opacity:0; animation:aparecer 1.4s ease 2s forwards; transition:all .3s ease;
+  }
+  #btnFrases { margin-top:14px; animation-delay:2.5s; border-color:#e0c568; color:#0d1321; background:linear-gradient(135deg,#e0c568,#d4a343); padding:16px 34px; box-shadow:0 0 24px rgba(224,197,104,.35); font-weight:bold; }
+  #btnCarta:active, #btnCarta:hover { background:rgba(240,235,216,.12); border-color:#e0c568; }
+  #btnFrases:active, #btnFrases:hover { background:linear-gradient(135deg,#d4a343,#e0c568); transform:scale(1.04); }
+  /* Tarjeta de la frase */
+  #fraseCard { max-width:24rem; margin:30px auto 0; padding:26px 22px; border:1.5px dashed rgba(224,197,104,.6);
+    border-radius:16px; background:rgba(224,197,104,.07); color:#e0c568; font-style:italic; font-size:1.05rem;
+    line-height:1.8; display:none; opacity:0; animation:aparecer 1s ease forwards; }
+  #fraseCard .frase-meta { display:block; font-style:normal; font-size:.8rem; letter-spacing:.14em; color:rgba(240,235,216,.65); margin-bottom:10px; }
+  /* Flecha atrás, esquina de la carta */
+  #btnVolver { position:fixed; top:16px; left:16px; z-index:9; width:44px; height:44px; padding:0; font-size:1.25rem;
+    line-height:1; background:rgba(13,19,33,.75); color:#f0ebd8; border:1px solid rgba(240,235,216,.4);
+    border-radius:50%; cursor:pointer; transition:all .3s; backdrop-filter:blur(4px); }
+  #btnVolver:active, #btnVolver:hover { border-color:#e0c568; color:#e0c568; transform:scale(1.08); }
+  .flecha { margin-top:22px; color:rgba(240,235,216,.6); animation:bajar 2s ease-in-out infinite; }
+  @keyframes bajar { 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(8px);} }
+  @keyframes aparecer { to { opacity:1; } }
+
+  /* ---------- PANTALLA 2: LA CARTA ---------- */
+  #carta {
+    position:relative; z-index:2; max-width:600px; margin:0 auto; padding:70px 26px 110px;
+    display:none; text-align:center;
+  }
+  .bloque { margin:0 auto 74px; max-width:34rem; opacity:0; transform:translateY(26px); transition:opacity 1.4s ease, transform 1.4s ease; }
+  .bloque.visible { opacity:1; transform:translateY(0); }
+  .bloque .titular {
+    font-size:.78rem; letter-spacing:.3em; text-transform:uppercase; color:#e0c568; margin-bottom:18px;
+  }
+  .bloque p { font-size:clamp(1.05rem, 4.2vw, 1.25rem); line-height:1.75; }
+  .carta-personal { font-size:clamp(1rem, 4vw, 1.15rem) !important; line-height:1.9 !important; text-align:left !important; }
+  .carta-personal em { color:#e0c568; font-style:italic; }
+  /* Cupón */
+  .cupon { padding:26px 18px; }
+  .cupon-borde { border:2px dashed #e0c568; border-radius:14px; padding:26px 16px; background:rgba(224,197,104,.06); text-align:center; }
+  .cupon-titulo { font-size:1.05rem; letter-spacing:.22em; color:#e0c568; margin-bottom:14px; }
+  .cupon-texto { font-size:clamp(1.15rem,4.5vw,1.35rem); line-height:1.6; color:#f0ebd8; margin-bottom:12px; }
+  .cupon-texto strong { color:#e0c568; }
+  .cupon-firma { font-size:.78rem; letter-spacing:.12em; color:rgba(240,235,216,.55); }
+  .cupon-linea { margin-top:16px; font-size:.95rem; color:rgba(240,235,216,.4); }
+  /* Botón aparte + secciones ocultas + cupón interactivo */
+  .oculto { display:none; }
+  .btn-lado { font-family:inherit; background:transparent; color:#e0c568; border:1.5px solid rgba(224,197,104,.6);
+              border-radius:999px; padding:14px 26px; font-size:.85rem; letter-spacing:.12em; cursor:pointer;
+              transition:all .3s; }
+  .btn-lado:active { background:rgba(224,197,104,.15); transform:scale(.97); }
+  #consuelo { margin-top:22px; animation:aparece .8s ease; }
+  /* P.D. que solo aparece cuando ella vuelve a entrar */
+  #pdRevisita { margin-top:18px; font-style:italic; color:#e0c568; text-align:center; font-size:1rem; opacity:0; animation:aparecer 1.4s ease forwards; }
+  @keyframes aparece { from { opacity:0; transform:translateY(10px); } }
+  #cuponForm { margin-top:18px; display:flex; flex-direction:column; gap:10px; }
+  #cuponInput { font-family:inherit; background:rgba(13,19,33,.6); border:1.5px solid rgba(224,197,104,.5);
+                border-radius:10px; color:#f0ebd8; padding:12px 14px; font-size:1rem; outline:none; }
+  #cuponInput:focus { border-color:#e0c568; }
+  #cuponInput::placeholder { color:rgba(240,235,216,.35); }
+  #cuponBtn { font-family:inherit; background:#e0c568; color:#0d1321; border:none; border-radius:10px;
+              padding:12px 18px; font-size:.95rem; font-weight:600; cursor:pointer; letter-spacing:.08em;
+              transition:transform .15s; }
+  #cuponBtn:active { transform:scale(.96); }
+  #cuponBtn:disabled { opacity:.55; cursor:default; }
+  .cupon-estado { font-size:.85rem; color:#e0c568; min-height:1.2em; }
+  .saludo { font-size:.75rem; letter-spacing:.3em; text-transform:uppercase; color:rgba(240,235,216,.55); margin-bottom:60px; opacity:0; }
+  .saludo.visible { opacity:1; transition:opacity 1.4s ease .2s; }
+
+  /* Cierre interactivo: mantener presionado */
+  #cierre { margin-top:90px; opacity:0; transform:translateY(26px); transition:all 1.4s ease; text-align:center; }
+  #cierre.visible { opacity:1; transform:translateY(0); }
+  #anillo { position:relative; width:110px; height:110px; margin:0 auto 18px; cursor:pointer;
+            touch-action:none; -webkit-user-select:none; user-select:none; }
+  #anillo svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg); }
+  #anillo .fondo { fill:none; stroke:rgba(240,235,216,.18); stroke-width:4; }
+  #progreso { fill:none; stroke:#e0c568; stroke-width:4; stroke-linecap:round;
+              stroke-dasharray:276.5; stroke-dashoffset:276.5px; }
+  #anillo span { position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+                 font-size:2.4rem; transition:transform .15s; }
+  #cierre.explota #anillo { pointer-events:none; animation:pulso .8s ease; }
+  @keyframes pulso { 30% { transform:scale(1.25); } 60% { transform:scale(.95); } }
+  #fraseFinal { display:block; min-height:2.2em; font-size:clamp(1.15rem, 5vw, 1.5rem); color:#e0c568;
+                opacity:.85; letter-spacing:.02em; }
+  #fraseFinal .cursor { animation:parpadea .7s steps(1) infinite; }
+  @keyframes parpadea { 50% { opacity:0; } }
+  #cierre .hint { display:block; margin-top:12px; font-size:.7rem; letter-spacing:.25em; text-transform:uppercase;
+                  color:rgba(240,235,216,.4); transition:opacity .5s; }
+  #cierre.explota .hint { opacity:0; }
+  .chispa { position:fixed; width:6px; height:6px; border-radius:50%; z-index:5; pointer-events:none; }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<!-- PANTALLA 1 -->
+<section id="pantalla1">
+  <div class="sello">Para ti, Flaca 💙</div>
+  <h1>Alguien a quien quiero <em>desde hace muchos años</em>, y seguiré queriendo siempre.</h1>
+  <button id="btnCarta" onclick="abrirCarta()">Leer la carta ↓</button>
+  <div><button id="btnFrases" onclick="abrirFrases()">🎁 Tengo algo para ti</button><div id="fraseCard" role="status"></div></div>
+  <div class="flecha">⌄</div>
+</section>
+
+<!-- PANTALLA 2 -->
+<section id="carta">
+  <button id="btnVolver" onclick="volverInicio()" aria-label="Volver">←</button>
+  <div class="saludo">Flaca,</div>
+
+  <div class="bloque">
+    <p>Estoy orgulloso de ti, de cada paso que has dado y de la mujer que sigues construyendo. Mira todo lo que has logrado: ni siquiera es sorpresa, porque siempre supe de qué estabas hecha.</p>
+  </div>
+
+  <!-- TU CARTA PERSONAL (Sebas) -->
+  <div class="bloque">
+    <p class="carta-personal">Flaca, la verdad tenía esto ya hace tiempo guardado y te lo quería dar: ¿quién iba a pensar que todo iba a empezar solo con una pantalla? Y después sentir demasiado solo con verte, y ver tanto esos ojos como esa sonrisa que tienes.<br><br>Te he visto esforzándote y luchando por muchas cosas; te he visto caerte y te he visto levantándote, y cada vez me sorprende la mentalidad que tienes y el corazón con que haces las cosas, con una fuerza que tú ni cuentas. Eres de esas personas fuertes, brillantes y valientes, aunque casi no lo dices. Pero date el tiempo de a veces respirar un rato y mirar hacia atrás, y ver todo lo que has logrado: siéntete orgullosa. Eres una gran mujer, Sara, y me parece que a veces te lo dices con menos frecuencia de lo que mereces. Así que esto es un poco la excepción: quiero que sepas que estoy orgulloso de ti, de cada paso que has dado y de la mujer que sigues construyendo.<br><br>Y quitando el hecho de todo lo que generas en mí, de cómo todavía me pongo nervioso cuando te veo, y muchas cosas más: siempre has sabido que cuentas conmigo en cualquier momento. <em>Menos para cargarte cuando te vuelvas a joder un tobillo… te jodo más, jajajaja. No mentiras: sabes que también lo haré, con mucho cariño.</em><br><br>Y ojalá en algún tiempo podamos releer esto juntos y reírnos, aunque probablemente te olvides de estos detalles en algunos días, jajajaja. Siempre serás mi Dory. Y también recuerda: <em>Anh Yêu Em 💙</em><br><br>Sebas</p>
+  </div>
+
+  <div class="bloque">
+    <button class="btn-lado" id="btnConsuelo" onclick="mostrarConsuelo()">🌧️ Léeme cuando estés triste</button>
+    <div id="consuelo" class="oculto">
+      <p class="carta-personal">Ánimos, flaca. Sé que has tenido unos días duros, pero sé que te vas a levantar de esto: no solo porque te he visto hacerlo antes, sino porque sé que eres muy capaz y yo creo en ti, en esa mujer guerrera y fuerte que yo conozco.<br><br>Sé que te cuesta buscar ayuda o levantar la mano. Pero sabes que siempre contarás con mi apoyo. 💙</p>
+    </div>
+  </div>
+
+  <div class="bloque cupon" id="cupon">
+    <div class="cupon-borde" onclick="abrirCupon()">
+      <div class="cupon-titulo">🎟️ CUPÓN VÁLIDO</div>
+      <div class="cupon-texto">Válido para hacer <strong>lo que tú quieras</strong><br>y yo invito.</div>
+      <div id="cuponForm" class="oculto">
+        <input id="cuponInput" type="text" placeholder="¿Qué quieres hacer? Escríbelo aquí…" maxlength="140">
+        <button id="cuponBtn" onclick="event.stopPropagation(); canjearCupon()">Canjear 🎟️</button>
+        <div id="cuponEstado" class="cupon-estado"></div>
+      </div>
+      <div class="cupon-firma">Sin fecha de vencimiento · firmado: <em>Sebas</em></div>
+      <div class="cupon-linea">✂️ - - - - - - - - - - - - - - - - - - -</div>
+    </div>
+  </div>
+
+  <div id="cierre">
+    <div id="anillo"><svg viewBox="0 0 100 100"><circle class="fondo" cx="50" cy="50" r="44"/><circle id="progreso" cx="50" cy="50" r="44"/></svg><span>💙</span></div>
+    <span id="fraseFinal"></span>
+    <span class="hint" id="hint">mantén presionado el corazón, no lo sueltes</span>
+  </div>
+</section>
+
+<script>
+  // Partículas flotantes de fondo
+  const cv = document.getElementById('particles'), cx = cv.getContext('2d');
+  let W, H, partes = [];
+  function ajustar(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  ajustar(); addEventListener('resize', ajustar);
+  function crear(n){
+    for (let i = 0; i < n; i++) partes.push({
+      x: Math.random()*W, r: .8 + Math.random()*2.2, v: .25 + Math.random()*.7,
+      y: Math.random()*H, a: .15 + Math.random()*.4, w: Math.random()*Math.PI*2
+    });
+  }
+  crear(Math.min(60, W/12));
+  (function loop(){
+    cx.clearRect(0,0,W,H);
+    for (const p of partes){
+      p.y -= p.v; p.x += Math.sin(p.w += .01)*.3;
+      if (p.y < -10){ p.y = H+10; p.x = Math.random()*W; }
+      cx.globalAlpha = p.a; cx.fillStyle = '#f0ebd8';
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  function abrirCarta(){
+    document.getElementById('pantalla1').style.display = 'none';
+    const c = document.getElementById('carta');
+    c.style.display = 'block';
+    document.querySelector('.saludo').classList.add('visible');
+    scrollTo(0,0);
+  }
+
+  // Volver del inicio de la carta a la pantalla inicial
+  function volverInicio(){
+    scrollTo(0,0);
+    const c = document.getElementById('carta');
+    c.style.display = 'none';
+    document.getElementById('pantalla1').style.display = 'flex';
+  }
+
+  // Sección aparte: léeme cuando estés triste
+  function mostrarConsuelo(){
+    const c = document.getElementById('consuelo');
+    if (c.classList.contains('oculto')){
+      c.classList.remove('oculto');
+      document.getElementById('btnConsuelo').style.display = 'none';
+      obs.observe(c);
+    }
+  }
+
+  // Cupón: presionar pide qué quiere hacer y avisa a Sebas en su chat de Telegram
+  const CUPON_URL = 'https://flaca-cupon.santa250613.workers.dev/cupon';
+  function abrirCupon(){
+    const f = document.getElementById('cuponForm');
+    if (f.classList.contains('oculto')){
+      f.classList.remove('oculto');
+      document.getElementById('cuponInput').focus();
+    }
+  }
+  async function canjearCupon(){
+    const inp = document.getElementById('cuponInput');
+    const btn = document.getElementById('cuponBtn');
+    const estado = document.getElementById('cuponEstado');
+    const texto = inp.value.trim();
+    if (!texto){ estado.textContent = 'Escríbeme primero qué quieres hacer 😉'; inp.focus(); return; }
+    btn.disabled = true;
+    estado.textContent = 'Canjeando tu cupón…';
+    try {
+      const res = await fetch(CUPON_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ texto: texto })
+      });
+      if (res.ok){
+        estado.textContent = '✅ Cupón canjeado, aviso enviado';
+        inp.value = '';
+      } else { throw 0; }
+    } catch(e){
+      btn.disabled = false;
+      estado.textContent = 'Ups, no salió. Intenta de nuevo.';
+    }
+  }
+
+  // Bloques aparecen al entrar en pantalla
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  }), { threshold: .25 });
+  document.querySelectorAll('.bloque, #cierre').forEach(b => obs.observe(b));
+
+  // Cierre: mantener presionado para llenar el anillo
+  const CIERRE_MS = 2200;
+  const anillo = document.getElementById('anillo');
+  const progreso = document.getElementById('progreso');
+  const fraseFinal = document.getElementById('fraseFinal');
+  const cierreDiv = document.getElementById('cierre');
+  const PERI = 276.5; // perímetro del anillo
+  let presionado = false, empieza = 0, rafId = null, listo = false;
+
+  function setProgreso(t){
+    progreso.style.strokeDashoffset = (PERI * (1 - t)) + 'px';
+  }
+  function paso(now){
+    if (!presionado) return;
+    const t = Math.min(1, (now - empieza) / CIERRE_MS);
+    setProgreso(t);
+    chispas(anillo, 1);
+    anillo.querySelector('span').style.transform = 'scale(' + (1 + t * .15) + ')';
+    if (t >= 1){ completar(); return; }
+    rafId = requestAnimationFrame(paso);
+  }
+  function iniciar(e){
+    if (listo || presionado) return;
+    presionado = true;
+    empieza = performance.now();
+    rafId = requestAnimationFrame(paso);
+  }
+  function soltar(){
+    if (listo || !presionado) return;
+    presionado = false;
+    cancelAnimationFrame(rafId);
+    // devolución suave
+    const actual = progreso.style.strokeDashoffset;
+    progreso.style.transition = 'stroke-dashoffset .6s ease';
+    setProgreso(0);
+    setTimeout(() => progreso.style.transition = '', 650);
+    anillo.querySelector('span').style.transform = 'scale(1)';
+  }
+  function completar(){
+    presionado = false; listo = true;
+    cancelAnimationFrame(rafId);
+    cierreDiv.classList.add('explota');
+    chispas(anillo, 60);
+    setTimeout(() => { chispas(anillo, 50); }, 250);
+    setTimeout(() => { chispas(anillo, 40); }, 500);
+    document.getElementById('hint').style.opacity = 0;
+    escribir("A ver esa sonrisa hermosa 💙");
+  }
+  function escribir(texto){
+    let i = 0;
+    fraseFinal.innerHTML = '<span class="cursor">|</span>';
+    const cursor = fraseFinal.querySelector('.cursor');
+    (function tick(){
+      if (i < texto.length){
+        cursor.insertAdjacentText('beforebegin', texto[i++]);
+        setTimeout(tick, 55 + Math.random()*40);
+      } else {
+        setTimeout(() => cursor.remove(), 3000);
+      }
+    })();
+  }
+
+  // pointer events (funciona en touch y mouse)
+  anillo.addEventListener('pointerdown', e => { anillo.setPointerCapture(e.pointerId); iniciar(); });
+  anillo.addEventListener('pointerup', soltar);
+  anillo.addEventListener('pointercancel', soltar);
+  anillo.addEventListener('pointerleave', soltar);
+
+  function chispas(el, n){
+    const colores = ['#e0c568', '#f0ebd8', '#a3cef1', '#e2a0b5'];
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width/2, y = r.top + r.height/2;
+    for (let i = 0; i < n; i++){
+      const s = document.createElement('span');
+      s.className = 'chispa';
+      const ang = Math.random()*Math.PI*2, dist = 30 + Math.random()*140;
+      const tx = x + Math.cos(ang)*dist, ty = y + Math.sin(ang)*dist + 50;
+      s.style.background = colores[Math.floor(Math.random()*colores.length)];
+      s.style.left = x+'px'; s.style.top = y+'px';
+      document.body.appendChild(s);
+      s.animate([
+        { transform:'translate(0,0) scale(1)', opacity:1 },
+        { transform:`translate(${tx-x}px,${ty-y}px) scale(.3)`, opacity:0 }
+      ], { duration: 900 + Math.random()*800, easing:'cubic-bezier(.2,.7,.3,1)' })
+       .onfinish = () => s.remove();
+    }
+  }
+
+  // Botón aparte: una frase nueva cada 5 horas
+  const CICLO = 5 * 60 * 60 * 1000;
+  const FRASES = [
+    'Al igual que estás sonriendo ahora,<br>yo sonreí cuando hice este detalle. 💙',
+    'Si tienes un día pesado, recuerda que<br>siempre has logrado lo que te propones. Ánimos.',
+    'Anh Yêu Em:<br>en vietnamita, en español, en cualquier idioma. Se lo mismo.',
+    'Mi Dory siempre encuentra la salida…<br>y tú, si te pierdes, ya sabes: yo voy contigo. 🐠',
+    'Que nadie te quite esa sonrisa hermosa que tienes,<br>aun si tienes un mal día.',
+    'Un día de estos reímos leyendo esto juntos,<br>y sabes qué: lo estoy esperando.<br>Me gustaría más estar ahí contigo. 💙',
+    'Si vuelves a estresarte, respira como cuando lees esta carta.<br>Despacio, que todo pasa.',
+    'Recuerda que me tienes para lo que necesites,<br>a cualquier hora.',
+    'Eres la persona más bonita<br>que me ha mandado el universo.',
+    'Te estoy contando los días<br>con la cuenta que tú sabes. 💙',
+    'Ojalá pudieras ver tu cara<br>cuando sonríes sin darte cuenta.',
+    'Eres de las pocas personas<br>de las que no me canso nunca.'
+  ];
+  const RETOS = [
+    'Hoy me debes una foto. 📸<br>Para poder verte.',
+    'Hoy me tienes que dejar verte. 🥰<br>Aunque sea unos segundos en la pantalla.',
+    'Hoy tienes que hacer lo que yo diga. 😏<br>Sin preguntas.',
+    'Reto de hoy: dime algo bonito<br>que no me hayas dicho antes. Tienes hasta la noche. 💙',
+    'Reto de hoy: mándame una nota de voz<br>diciendo lo primero que se te ocurra de mí. 🎙️'
+  ];
+  function abrirFrases(){
+    const card = document.getElementById('fraseCard');
+    let nivel = parseInt(localStorage.getItem('flaca_nivel') || '0');
+    let last = parseInt(localStorage.getItem('flaca_last') || '0');
+    if (last === 0){ last = Date.now() - CICLO; localStorage.setItem('flaca_last', String(last)); }
+    const restante = CICLO - (Date.now() - last);
+    if (restante <= 0){
+      last = Date.now(); localStorage.setItem('flaca_last', String(last));
+      const wantReto = Math.random() < 0.34;
+      const previo = parseInt(localStorage.getItem('flaca_reto') || '-1');
+      let reto = previo;
+      if (wantReto){
+        do { reto = Math.floor(Math.random() * RETOS.length); } while (reto === previo && RETOS.length > 1);
+        localStorage.setItem('flaca_reto', String(reto));
+        card.innerHTML = '<span style="font-style:normal;font-size:.8rem;letter-spacing:.14em;color:rgba(240,235,216,.65);display:block;margin-bottom:10px;">RETO DEL DÍA</span>' + RETOS[reto];
+      } else if (nivel < FRASES.length){
+        nivel += 1; localStorage.setItem('flaca_nivel', String(nivel));
+        card.innerHTML = FRASES[nivel - 1];
+      } else {
+        card.innerHTML = 'Ya las leíste todas, Flaca.<br>Pero el orgullo que te tengo no se acaba. 💙';
+      }
+    } else {
+      const mins = Math.ceil(restante / 60000);
+      const hrs = Math.floor(mins / 60), min = mins % 60;
+      card.innerHTML = 'Aguanta un poquito…<br>Vuelve y visítame en ' + (hrs > 0 ? hrs + ' h ' + min + ' min 🕐' : min + ' min 🕐') + '<br>y hay una frase nueva esperándote. 💙';
+    }
+    card.style.display = 'block';
+    card.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+</script>
+</body>
+</html>
