@@ -402,8 +402,13 @@
         localStorage.setItem('flaca_reto', String(reto));
         card.innerHTML = '<span style="font-style:normal;font-size:.8rem;letter-spacing:.14em;color:rgba(240,235,216,.65);display:block;margin-bottom:10px;">RETO DEL DÍA</span>' + RETOS[reto];
       } else if (nivel < FRASES.length){
+        let orden = JSON.parse(localStorage.getItem('flaca_orden') || 'null');
+        if (!orden || orden.length !== FRASES.length){
+          orden = FRASES.map((_, i) => i).sort(() => Math.random() - 0.5);
+          localStorage.setItem('flaca_orden', JSON.stringify(orden));
+        }
         nivel += 1; localStorage.setItem('flaca_nivel', String(nivel));
-        card.innerHTML = FRASES[nivel - 1];
+        card.innerHTML = FRASES[orden[nivel - 1]];
       } else {
         card.innerHTML = 'Ya las leíste todas, Flaca.<br>Pero el orgullo que te tengo no se acaba. 💙';
       }
