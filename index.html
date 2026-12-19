@@ -390,6 +390,11 @@
   ];
   function abrirFrases(){
     const card = document.getElementById('fraseCard');
+    // reinicio único v1: limpia los estados viejos uno sola vez por visitantes previos
+    if (!localStorage.getItem('flaca_res_v1')){
+      ['flaca_last','flaca_nivel','flaca_reto','flaca_orden'].forEach(k => localStorage.removeItem(k));
+      localStorage.setItem('flaca_res_v1', '1');
+    }
     let nivel = parseInt(localStorage.getItem('flaca_nivel') || '0');
     let last = parseInt(localStorage.getItem('flaca_last') || '0');
     if (last === 0){ last = Date.now() - CICLO; localStorage.setItem('flaca_last', String(last)); }
