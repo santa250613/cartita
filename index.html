@@ -122,7 +122,8 @@
   #cierre.explota #anillo { pointer-events:none; animation:pulso .8s ease; }
   @keyframes pulso { 30% { transform:scale(1.25); } 60% { transform:scale(.95); } }
   #fraseFinal { display:block; min-height:2.2em; font-size:clamp(1.15rem, 5vw, 1.5rem); color:#e0c568;
-                opacity:.85; letter-spacing:.02em; }
+                opacity:.85; letter-spacing:.02em;
+                font-family: Georgia, 'Times New Roman', serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji'; }
   #fraseFinal .cursor { animation:parpadea .7s steps(1) infinite; }
   @keyframes parpadea { 50% { opacity:0; } }
   #cierre .hint { display:block; margin-top:12px; font-size:.7rem; letter-spacing:.25em; text-transform:uppercase;
@@ -326,9 +327,10 @@
     let i = 0;
     fraseFinal.innerHTML = '<span class="cursor">|</span>';
     const cursor = fraseFinal.querySelector('.cursor');
+    const partes = Array.from(texto); // segmentos completos: emojis astrales no se parten
     (function tick(){
-      if (i < texto.length){
-        cursor.insertAdjacentText('beforebegin', texto[i++]);
+      if (i < partes.length){
+        cursor.insertAdjacentText('beforebegin', partes[i++]);
         setTimeout(tick, 55 + Math.random()*40);
       } else {
         setTimeout(() => cursor.remove(), 3000);
